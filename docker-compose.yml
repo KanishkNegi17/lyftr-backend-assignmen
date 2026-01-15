@@ -1,0 +1,17 @@
+version: '3.8'
+
+services:
+  api:
+    build: .
+    container_name: lyftr_backend
+    ports:
+      - "8000:8000"
+    volumes:
+      # Maps the 'data' folder on your PC to the container
+      # This ensures your database is not lost when you stop Docker
+      - ./data:/data
+    environment:
+      # Configuration values
+      - WEBHOOK_SECRET=${WEBHOOK_SECRET:-mysecretkey123}
+      - DATABASE_URL=${DATABASE_URL:-sqlite:////data/app.db}
+      - LOG_LEVEL=${LOG_LEVEL:-INFO}
