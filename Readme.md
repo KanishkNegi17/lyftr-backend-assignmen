@@ -173,21 +173,22 @@ We replaced standard text logging with **Structured JSON Logging** using custom 
 lyftr-backend/
 ├── app/
 │   ├── __init__.py
-│   ├── main.py           # Application Entrypoint & Middleware
-│   ├── models.py         # Database Models (SQLAlchemy)
-│   ├── schemas.py        # Pydantic Schemas
-│   ├── storage.py        # DB Connection Logic
-│   └── config.py         # Environment Configuration
+│   ├── main.py            # Application Entrypoint & Middleware
+│   ├── models.py          # Database Models & Pydantic Logic
+│   ├── storage.py         # DB Connection Logic
+│   ├── config.py          # Environment Configuration
+│   ├── logging_utils.py   # NEW: Structured JSON Logging setup
+│   └── metrics.py         # NEW: Prometheus Counter/Histogram definitions
 ├── tests/
-│   ├── test_webhook.py   # Test: Security & Idempotency
-│   ├── test_messages.py  # Test: Pagination & Filtering
-│   └── test_stats.py     # Test: Analytics Logic
-├── data/                 # SQLite Database Volume (created at runtime)
-├── Dockerfile            # Container Definition
-├── docker-compose.yml    # Service Orchestration
-├── Makefile              # Build & Run Shortcuts
-└── requirements.txt      # Python Dependencies
-
+│   ├── __init__.py        # NEW: Essential for pytest discovery
+│   ├── test_webhook.py    # Test: Security & Idempotency
+│   ├── test_messages.py   # Test: Pagination & Filtering
+│   └── test_stats.py      # Test: Analytics Logic
+├── data/                  # SQLite Database Volume
+├── Dockerfile             # Container Definition
+├── docker-compose.yml     # Service Orchestration
+├── Makefile               # Build & Run Shortcuts
+└── requirements.txt       # Python Dependencies
 ```
 
 
